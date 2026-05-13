@@ -1,0 +1,17 @@
+[Unit]
+Description=Transmissió de dades via LoRa (lora.py) - cubesat_bosco
+After=dev-ttyUSB1.device
+Wants=network.target
+
+[Service]
+ExecStartPre=/bin/bash -c 'while [ ! -e /dev/ttyUSB1 ]; do echo "[WAIT] Esperant el port /dev/ttyUSB1..."; sleep 2; done'
+ExecStart=/usr/bin/python3 /data/cubesat_bosco/scripts/lora.py
+WorkingDirectory=/data/cubesat_bosco
+StandardOutput=journal
+StandardError=journal
+Restart=always
+RestartSec=5
+User=pi
+
+[Install]
+WantedBy=multi-user.target

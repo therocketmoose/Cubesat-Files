@@ -1,0 +1,17 @@
+[Unit]
+Description=CubeSat Bosco Data Logger
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /data/cubesat_bosco/scripts/main.py
+WorkingDirectory=/data/cubesat_bosco/scripts
+StandardOutput=inherit
+StandardError=inherit
+Restart=always
+User=pi
+Environment="XDG_RUNTIME_DIR=/run/user/1000"
+Environment="DISPLAY=:0"
+
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=Service GPS for cubesat_bosco
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /data/cubesat_bosco/scripts/gps.py
+WorkingDirectory=/data/cubesat_bosco
+StandardOutput=inherit
+StandardError=inherit
+Restart=always
+User=pi
+
+[Install]
+WantedBy=multi-user.target
